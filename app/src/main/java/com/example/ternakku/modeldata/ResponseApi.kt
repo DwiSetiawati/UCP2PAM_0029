@@ -10,6 +10,14 @@ data class ResponseApi<T>(
     val data: T? = null
 )
 
+// Format response error dari backend: { success:false, message, errors:[{msg, path}] }
+@Serializable
+data class ResponseError(
+    val success: Boolean = false,
+    val message: String? = null,
+    val errors: List<DetailError> = emptyList()
+)
+
 @Serializable
 data class DetailError(
     val msg: String = "",
