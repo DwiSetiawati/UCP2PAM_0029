@@ -9,3 +9,9 @@ data class DataUser(
     val username: String = "",
     val email: String? = null
 )
+
+@Serializable
+data class RequestLogin(
+    val email: String,
+    val password: String
+)
