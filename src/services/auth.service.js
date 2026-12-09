@@ -2,6 +2,7 @@ const { db } = require('../models');
 const { Op } = require('sequelize');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const AppError = require('../utils/AppError');
 
 class AuthService {
   static async register(data) {
@@ -21,10 +22,10 @@ class AuthService {
 
       if (existingUser) {
         if (existingUser.email === data.email) {
-          throw new Error('Email sudah digunakan');
+          throw new AppError('Email sudah digunakan', 409);
         }
         if (existingUser.username === data.username) {
-          throw new Error('Username sudah digunakan');
+          throw new AppError('Username sudah digunakan', 409);
         }
       }
 
@@ -50,10 +51,10 @@ class AuthService {
 
   static async login(email, password) {
     const user = await db.Account.findOne({ where: { email } });
-    if (!user) throw new Error('User tidak ditemukan');
+    if (!user) throw new AppError('User tidak ditemukan', 401);
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) throw new Error('Password salah');
+    if (!isMatch) throw new AppError('Password salah', 401);
 
     // Buat Token JWT
     const token = jwt.sign(
