@@ -9,3 +9,9 @@ data class ResponseApi<T>(
     val message: String = "",
     val data: T? = null
 )
+
+@Serializable
+data class DetailError(
+    val msg: String = "",
+    val path: String? = null
+)
