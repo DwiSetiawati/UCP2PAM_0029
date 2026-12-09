@@ -1,4 +1,22 @@
 <resources>
     <string name="app_name">TernakKU</string>
     <string name="tagline">Manajemen Katalog Hewan Ternak</string>
+
+    <!-- Auth -->
+    <string name="login">Login</string>
+    <string name="masuk">Masuk</string>
+    <string name="register">Registrasi</string>
+    <string name="daftar">Daftar</string>
+    <string name="username">Username*</string>
+    <string name="email">Email*</string>
+    <string name="password">Password*</string>
+    <string name="konfirmasi_password">Konfirmasi Password*</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Login</string>
+    <string name="tampilkan_password">Tampilkan password</string>
+    <string name="registrasi_berhasil">Registrasi Berhasil</string>
+    <string name="registrasi_berhasil_desc">Akun berhasil dibuat, silakan login menggunakan email dan password kamu.</string>
+    <string name="logout">Logout</string>
+    <string name="logout_tanya">Apakah kamu yakin ingin keluar dari akun ini?</string>
+    <string name="halo_user">Halo, %1$s</string>
 </resources>
