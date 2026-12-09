@@ -15,3 +15,10 @@ data class RequestLogin(
     val email: String,
     val password: String
 )
+
+@Serializable
+data class RequestRegister(
+    val username: String,
+    val email: String,
+    val password: String
+)
