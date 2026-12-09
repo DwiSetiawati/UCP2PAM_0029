@@ -13,3 +13,26 @@ interface RepositoryHewan {
     suspend fun hapusSatuHewan(id: Int): ResponseApi<DataHewan>
 }
 
+class JaringanRepositoryHewan(
+    private val serviceApiHewan: ServiceApiHewan
+) : RepositoryHewan {
+
+    override suspend fun getDataHewan(search: String?, status: String?): List<DataHewan> =
+        serviceApiHewan.getHewan(
+            search = search?.trim()?.takeIf { it.isNotEmpty() },
+            status = status
+        ).data.orEmpty()
+
+    override suspend fun getSatuHewan(id: Int): DataHewan =
+        serviceApiHewan.getSatuHewan(id).data
+            ?: throw NoSuchElementException("Hewan tidak ditemukan")
+
+    override suspend fun postDataHewan(requestHewan: RequestHewan): ResponseApi<DataHewan> =
+        serviceApiHewan.postHewan(requestHewan)
+
+    override suspend fun editSatuHewan(id: Int, requestHewan: RequestHewan): ResponseApi<DataHewan> =
+        serviceApiHewan.editSatuHewan(id, requestHewan)
+
+    override suspend fun hapusSatuHewan(id: Int): ResponseApi<DataHewan> =
+        serviceApiHewan.hapusSatuHewan(id)
+}
