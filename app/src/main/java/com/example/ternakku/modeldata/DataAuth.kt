@@ -22,3 +22,11 @@ data class RequestRegister(
     val email: String,
     val password: String
 )
+
+@Serializable
+data class ResponseLogin(
+    val success: Boolean = true,
+    val message: String = "",
+    val token: String = "",
+    val user: DataUser? = null
+)
