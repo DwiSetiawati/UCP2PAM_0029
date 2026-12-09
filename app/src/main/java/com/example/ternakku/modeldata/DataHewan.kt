@@ -16,3 +16,14 @@ data class DataHewan(
     val createdAt: String? = null,
     val updatedAt: String? = null
 )
+
+// Body request untuk tambah / edit hewan (tanpa id & timestamp)
+@Serializable
+data class RequestHewan(
+    val nama: String,
+    val jenis: String,
+    @SerialName("tanggal_lahir")
+    val tanggalLahir: String?,
+    val harga: Int,
+    val status: String
+)
